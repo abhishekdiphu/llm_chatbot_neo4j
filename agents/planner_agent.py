@@ -12,7 +12,7 @@ from datetime import datetime
 from tools.long_memory import UserPreferencesTool, SavePreferenceTool
 from utils import ExtractedPreferences
 from memory.reasoning_trace import ReasoningTraceCallback
-from agents.prompts import REACT_PROMPT_CREATE_AGENT
+from agents.prompts import DEUTSCH_IMMIGRATION_REACT_PROMPT_CREATE_AGENT, REACT_PROMPT_CREATE_AGENT
 from langchain_core.messages import HumanMessage, AIMessage
 from pydantic import BaseModel
 
@@ -33,15 +33,12 @@ class Planner:
         self.embeddings = embeddings
         self.mcp_client = MCPClient()
         # Convert it to an LLMProvider for the memory client.
-       
-
-        
-        self.agent_prompt_local = REACT_PROMPT_CREATE_AGENT
+        self.agent_prompt_local = DEUTSCH_IMMIGRATION_REACT_PROMPT_CREATE_AGENT
         #self.agent_prompt_local = PromptTemplate.from_template(REACT_PROMPT)
 
         self.chat_prompt = ChatPromptTemplate.from_messages(
             [
-                ("system", "You are a scientific paper expert providing information about academic papers."),
+                ("system", "You are a german immigration lawyer providing information about german immigration law."),
                 ("human", "{input}"),
             ])
 
@@ -61,44 +58,31 @@ class Planner:
         # These tools call MCP client methods, not VectorTool/CypherTool directly.
         self.tools = [
             Tool.from_function(
-                name="paper_vector_search",
+                name="law_vector_search",
                 description=(
-                    "Use     this tool for semantic scientific paper search. "
-                    "Best for finding papers by topic, meaning, similarity, "
+                    "Use  this tool for related immigration law or provisionsearch. "
+                    "Best for finding the nearest relevant laws or provisions by topic, meaning, similarity, "
                     "or recommendations."
                 ),
                 func=self.mcp_client.vector_search,
             ),
             Tool.from_function(
-                name="paper_cypher_search",
+                name="law_cypher_search",
                 description=(
-                    "Use this tool for structured scientific paper questions. "
-                    "Best for authors, categories, paper IDs, DOI, versions, "
-                    "update dates, and exact metadata."
+                    "Use this tool for structured immigration law questions. "
+                    "Best for provision_text, section_title, law IDs, text, section_number, page_start, page_end "
                 ),
                 func=self.mcp_client.cypher_search,
             ),
        
             Tool.from_function(
-                name="schema_of_databse_lookup",
+                name="schema_lookup",
                 description=(
                     "Use this tool to look up the schema of the Neo4j database."
                 ),
                 func=self.mcp_client.get_neo4j_schema_tool,
             ),
-            Tool.from_function(
-                name="graph_statistics",
-                description=(
-                    "Use this tool to get statistics about the Neo4j graph, such as number of nodes, relationships"
-                ),
-                func=self.mcp_client.graph_statistics,
-            ),
-            Tool.from_function(
-                            name="arvix_paper_chat",
-                            description=("Use this tool to search for papers on arXiv.It is a fallback tool for external paper search."),
-                            func=self.mcp_client.arvix_paper_chat,
-                            
-                        ),
+
          
     ]
 
