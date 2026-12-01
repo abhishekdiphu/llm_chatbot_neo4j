@@ -86,12 +86,50 @@ class MCPServer():
         
         @self.mcp.resource("neo4j://schema")
         def kg_sc_schema() -> str:
-    
-            return """
-                    Scientific Paper Knowledge Graph Schema
+            graph = self.cypher_tool.graph
+            graph.refresh_schema()
+            new_schema = str(graph.get_schema())
 
-                    TODO: Add schema details here
-                    """
+            return new_schema + """
+                   
+                German Residence Act (AufenthG) Knowledge Graph
+                Database: aufenthg
+
+                Nodes and properties:
+                - LegalDocument: document_id, title, short_title, abbreviation, language,
+                version_note, version_date, source_file, source_sha256.
+                - Chapter: chapter_id, document_id, number, title.
+                - Section: section_id, section_number, title, chapter_number, page_start.
+                - Provision:Chunk: chunk_id, document_id, section_number, section_title,
+                subsection_number, sequence_index, text, provision_text, retrieval_text,
+                page_start, page_end, source_file, legal_embedding, legal_embedding_key,
+                legal_embedding_model.
+
+                Directed relationships:
+                - (d:LegalDocument)-[:HAS_CHAPTER]->(c:Chapter)
+                - (c:Chapter)-[:HAS_SECTION]->(s:Section)
+                - (s:Section)-[:HAS_PROVISION]->(p:Provision:Chunk)
+                - (d:LegalDocument)-[:HAS_CHUNK]->(p:Provision:Chunk)
+                - (p:Provision:Chunk)-[:NEXT_PROVISION]->(next:Provision:Chunk)
+                - (p:Provision:Chunk)-[:CITES_SECTION]->(cited:Section)
+
+                The relationships have no properties.
+
+                Query guidance:
+                - Each provision chunk has both Provision and Chunk labels.
+                - Section and subsection numbers are strings, for example '16a' and '1'.
+                - Use provision_text for the statutory wording and retrieval_text for
+                excerpts that include the chapter, section, and subsection context.
+                - Use sequence_index to order chunks as they appear in the Act.
+                - For citations, return the section number and subsection number when present.
+                - Exclude embedding properties from ordinary query results.
+
+                Vector index:
+                - Name: aufenthg_provision_embedding
+                - Indexed property: Provision.legal_embedding
+                - Dimensions: 768
+                - Similarity: cosine
+                """
         
 
 
