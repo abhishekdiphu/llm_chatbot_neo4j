@@ -89,7 +89,7 @@ if __name__ == "__main__":
     if "messages" not in st.session_state:
         st.session_state.messages = [
             {"role":    "assistant", 
-             "content": f"Hi **{username}**, I'm the GraphAcademy Chatbot! ""How can I help you?"},]
+             "content": f"Hi **{username}**, I'm the German immigration law expert Chatbot! ""How can I help you?"},]
     # Persist chatbot across Streamlit reruns
     if "chatbot" not in st.session_state:
         st.session_state.chatbot = Chatbot(username=username)

@@ -12,14 +12,8 @@ import os
 from mcp.server.fastmcp import Context
 
 
-from neo4j_agent_memory import (
-    MemoryClient,
-    MemorySettings,
-    ExtractionConfig,
-)
-from neo4j_agent_memory.integrations.langchain import (
-    llm_provider_from_langchain,
-)
+from neo4j_agent_memory import MemoryClient,MemorySettings,ExtractionConfig
+from neo4j_agent_memory.integrations.langchain import llm_provider_from_langchain
 from neo4j_agent_memory.config.settings import ExtractorType
 from neo4j_agent_memory.config import Neo4jConfig
 
@@ -50,12 +44,6 @@ async def app_lifespan(server: FastMCP) -> AsyncIterator[AppContext]:
         llm=memory_llm,
         embedding=mem_embeddings,
     )
-
-    non_llm_memory_settings = MemorySettings(neo4j=Neo4jConfig(uri=uri, username=username, password=password, database=database),
-            extraction=ExtractionConfig(extractor_type=ExtractorType.SPACY, enable_llm_fallback=False),
-            llm= None,
-            embedding=mem_embeddings)
-
     memory_client = MemoryClient(memory_settings)
     await memory_client.connect()
 
@@ -102,51 +90,7 @@ class MCPServer():
             return """
                     Scientific Paper Knowledge Graph Schema
 
-                    Node labels:
-                    - Paper
-                    Properties:
-                    - id
-                    - submitter
-                    - authors_raw
-                    - title
-                    - comments
-                    - journal_ref
-                    - doi
-                    - report_no
-                    - license
-                    - abstract
-                    - update_date
-
-                    - Author
-                    Properties:
-                    - name
-
-                    - Category
-                    Properties:
-                    - name
-
-                    - Version
-                    Properties:
-                    - id
-                    - paper_id
-                    - version
-                    - created
-
-                    - Chunk
-                    Properties:
-                    - id
-                    - paper_id
-                    - chunk_type
-                    - text
-                    - embedding
-                    - embedding_model
-                    - embedding_dimensions
-
-                    Relationships:
-                    - (:Paper)-[:AUTHORED_BY]->(:Author)
-                    - (:Paper)-[:IN_CATEGORY]->(:Category)
-                    - (:Paper)-[:HAS_VERSION]->(:Version)
-                    - (:Paper)-[:HAS_CHUNK]->(:Chunk)
+                    TODO: Add schema details here
                     """
         
 
@@ -225,7 +169,7 @@ class MCPServer():
         @self.mcp.tool()
         def vector_search(question: str) -> str:
             """
-            Semantic search over scientific papers using Neo4j vector search.
+            Semantic search over immigration laws using Neo4j vector search.
             Use this for topic-based search, recommendations, and similarity search.
             """
             response = self.vector_tool.get_scientific_paper_answer(question)
@@ -239,8 +183,7 @@ class MCPServer():
         @self.mcp.tool()
         def cypher_search(question: str) -> str:
             """
-            Structured search over the scientific paper Neo4j graph using Cypher.
-            Use this for authors, categories, paper IDs, DOI, versions, and metadata.
+            Structured search over the immigration law Neo4j graph using Cypher.
             """
             response = self.cypher_tool.cypher_qa.invoke({"query": question})
             print("response:", response)
@@ -251,19 +194,7 @@ class MCPServer():
             return str(response)
 
 
-        
-
-
-    #   @self.mcp.tool()
-    #    def general_paper_chat(question: str) -> str:
-    #        """
-    #        General scientific-paper chat.
-    #
-    #        Use this only for general academic concept explanations.
-    #        Do not use this for database retrieval, paper recommendations, author lookup,
-    #        category lookup, or paper metadata questions.
-    #        """
-    #        return self.general_chat_chain.invoke({"input": question})
+    
 
         
         @self.mcp.tool()

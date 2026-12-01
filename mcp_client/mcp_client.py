@@ -16,10 +16,7 @@ class MCPClient:
     """
 
     def __init__(self):
-        self.server_params = StdioServerParameters(
-            command="python",
-            args=["-m", "mcp_server.main"],
-        )
+        self.server_params = StdioServerParameters( command="python", args=["-m", "mcp_server.main"])
 
         self.mcp_server_url = os.getenv("MCP_SERVER_URL", "http://localhost:8000/mcp")
 
@@ -90,13 +87,7 @@ class MCPClient:
         """
         Calls the MCP server tool named: cypher_search
 
-        Use this for structured graph questions:
-        - authors
-        - categories
-        - paper IDs
-        - DOI
-        - versions
-        - exact metadata
+    
         """
         return self.call_tool(
             tool_name="cypher_search",
