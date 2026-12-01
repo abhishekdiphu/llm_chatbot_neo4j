@@ -6,14 +6,14 @@ from graph import graph
 from langchain_neo4j import GraphCypherQAChain
 from langchain_core.prompts import PromptTemplate
 
-from tools.tools_prompts import CYPHER_GENERATION_TEMPLATE_03
+from tools.tools_prompts import CYPHER_GENERATION_TEMPLATE
 
 
 class CypherTool():
     def __init__(self, graph=graph):
         super().__init__()
         self.graph = graph
-        self.CYPHER_GENERATION_TEMPLATE = CYPHER_GENERATION_TEMPLATE_03
+        self.CYPHER_GENERATION_TEMPLATE = CYPHER_GENERATION_TEMPLATE
 
         self.cypher_prompt = PromptTemplate.from_template(self.CYPHER_GENERATION_TEMPLATE)
 
@@ -24,8 +24,7 @@ class CypherTool():
             #llm=cypher_llm,
             cypher_llm=cypher_llm,
             qa_llm=vector_llm,
-            include_types=["Paper", "Author", "Category", "Version", "Chunk", 
-                           "AUTHORED_BY", "IN_CATEGORY", "HAS_VERSION", "HAS_CHUNK"],
+            include_types=["LegalDocument", "Chapter", "Section", "Provision", "Chunk", "HAS_PROVISION", "CITES_SECTION", "HAS_VERSION", "HAS_CHUNK"],
             graph=graph,
             verbose=True,
             allow_dangerous_requests=True,
@@ -34,7 +33,7 @@ class CypherTool():
 
 if __name__ == "__main__":
     tool = CypherTool()
-    question = "Find papers on the category 'math.AG' "
+    question = "Find all provisions that cite section 3 of the AufenthG."
     print("Question:", question)
     result = tool.cypher_qa.invoke({"query": question})
     print("Response:", result)
