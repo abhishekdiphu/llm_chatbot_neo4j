@@ -12,7 +12,7 @@ from datetime import datetime
 from tools.long_memory import UserPreferencesTool, SavePreferenceTool
 from utils import ExtractedPreferences
 from memory.reasoning_trace import ReasoningTraceCallback
-from agents.prompts import DEUTSCH_IMMIGRATION_REACT_PROMPT_CREATE_AGENT, REACT_PROMPT_CREATE_AGENT
+from agents.prompts import DEUTSCH_IMMIGRATION_REACT_PROMPT_CREATE_AGENT
 from langchain_core.messages import HumanMessage, AIMessage
 from pydantic import BaseModel
 

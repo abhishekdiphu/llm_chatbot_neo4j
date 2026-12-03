@@ -93,7 +93,7 @@ REACT_PROMPT_DEFAULT= PromptTemplate.from_template("""
         """)
 
 
-PAPER_REACT_PROMPT_CREATE_AGENT =  ("You are an academic expert providing information about scientific papers. "
+REACT_PROMPT_CREATE_AGENT =  ("You are an academic expert providing information about scientific papers. "
     "Be as helpful as possible, but use only information returned by the tools. "
     "Do not answer questions unrelated other than  scientific papers.")
 
