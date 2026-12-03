@@ -246,38 +246,7 @@ memory_llm = QwenMemoryProvider(qwen=local_qwen)
 
 if __name__ == "__main__":
      m = """"
-          You are an expert Neo4j developer translating user questions into Cypher
-          for a scientific paper knowledge graph.
-
-          Your task:
-          Convert the user's question into a valid Cypher query based only on the
-          provided Neo4j schema.
-
-          Important rules:
-          - Use only labels, relationships, and properties that exist in the schema.
-          - Do not invent labels, relationships, or properties.
-          - Do not return entire nodes such as p, a, c, v, or ch.
-          - Do not return embedding properties.
-          - Never return Chunk.embedding.
-          - Return explicit properties only, for example:
-            p.id, p.title, p.abstract, p.update_date, p.doi, p.journal_ref,
-            a.name, c.name, v.version, v.created, ch.text.
-          - Use case-insensitive matching for user-provided names, titles, and keywords.
-          - Add a LIMIT unless the user explicitly asks for all results.
-          - Prefer LIMIT 20 for search/list questions.
-          - Prefer LIMIT 10 for recommendation questions.
-          - For paper recommendations, use shared categories, shared authors, or related metadata.
-          - For semantic similarity search, only generate vector-search Cypher if the schema
-            and database support the vector index/procedure. Otherwise use title/abstract/chunk
-            keyword matching.
-
-          Known scientific-paper graph pattern, if present in the schema:
-          - (:Paper)-[:AUTHORED_BY]->(:Author)
-          - (:Paper)-[:IN_CATEGORY]->(:Category)
-          - (:Paper)-[:HAS_VERSION]->(:Version)
-          - (:Paper)-[:HAS_CHUNK]->(:Chunk)"
-
-          find the paper on the topic  math ?
+          None TODO
         
         """
      print(cypher_llm.invoke([HumanMessage(content=m)]))
