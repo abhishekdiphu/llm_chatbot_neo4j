@@ -60,7 +60,7 @@ class Planner:
             Tool.from_function(
                 name="law_vector_search",
                 description=(
-                    "Use  this tool for related immigration law or provisionsearch. "
+                    "Use  this tool for related immigration law or provision search. "
                     "Best for finding the nearest relevant laws or provisions by topic, meaning, similarity, "
                     "or recommendations."
                 ),
@@ -70,7 +70,7 @@ class Planner:
                 name="law_cypher_search",
                 description=(
                     "Use this tool for structured immigration law questions. "
-                    "Best for provision_text, section_title, law IDs, text, section_number, page_start, page_end "
+                    "Best for chapter , section, provision, section_number, page_start, page_end "
                 ),
                 func=self.mcp_client.cypher_search,
             ),
@@ -90,9 +90,7 @@ class Planner:
 
         # Create the agent
         self.agent_prompt =  self.agent_prompt_local
-        self.agent = create_agent(model = cus_llm,  
-                                  tools=self.tools, 
-                                  system_prompt= self.agent_prompt)
+        self.agent = create_agent(model = cus_llm,  tools=self.tools, system_prompt= self.agent_prompt)
         self.message_history = None
         self.memory = None
         self.agent_executor = None
