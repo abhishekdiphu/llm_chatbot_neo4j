@@ -265,6 +265,12 @@ class MCPClient:
             arguments={"query": query, "max_results": max_results},
         )
 
+    def neuris_lookup_chat(self, section_number: str) -> str:
+        return self.call_tool(
+            tool_name="neuris_lookup_chat",
+            arguments={"section_number": section_number},
+        )
+
 
     def start_reasoning_trace(self,session_id: str,user_id: str,task: str) -> str:
         return self.call_tool(tool_name="start_reasoning_trace",

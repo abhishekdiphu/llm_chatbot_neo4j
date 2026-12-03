@@ -18,6 +18,8 @@ from neo4j_agent_memory.config.settings import ExtractorType
 from neo4j_agent_memory.config import Neo4jConfig
 
 from tools.arvix_tool import arvix_search
+from tools.neuris_tool import neuris_lookup
+
 import asyncio
 
 @dataclass
@@ -293,6 +295,17 @@ class MCPServer():
             print("result length:", len(result))
             return result
 
+        @self.mcp.tool()
+        async def neuris_lookup_chat(section_number: str) -> str:
+            try:
+                result = await asyncio.to_thread( neuris_lookup, section_number)
+
+            except Exception as e:
+                
+                print(f"Error occurred while looking up NeuRIS: {e}")
+                result = "Error occurred while looking up NeuRIS."
+            
+            return result
 
 
 

@@ -83,6 +83,15 @@ class Planner:
                 func=self.mcp_client.get_neo4j_schema_tool,
             ),
 
+            Tool.from_function(
+                name="neuris_lookup",
+                description=(
+                    "Use this tool to look up the text of a specific section of the AufenthG law by its section number. "
+                    "Best for retrieving the full text of a law section, such as '18a' or '§ 18b'."
+                ),
+                func=self.mcp_client.neuris_lookup_chat,
+            ),
+
          
     ]
 
