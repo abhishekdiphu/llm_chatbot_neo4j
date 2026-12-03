@@ -48,7 +48,7 @@ class VectorTool():
 
 
         # Crea  te the retriever.
-        self.retriever = self.neo4jvector.as_retriever(search_kwargs={"k": 5})
+        self.retriever = self.neo4jvector.as_retriever(search_kwargs={"k": 1})
 
 
         # Prompt for scientific-paper RAG.
@@ -82,7 +82,7 @@ class VectorTool():
         # Create the RAG chain.
         self.question_answer_chain = create_stuff_documents_chain(vector_llm, self.prompt)
 
-        self.paper_retriever = create_retrieval_chain(
+        self.rag = create_retrieval_chain(
             self.retriever,
             self.question_answer_chain,
         )
@@ -95,7 +95,7 @@ class VectorTool():
             Example questions:
             - "What papers are relevant to quantum computing and machine learning?"
             """
-            return self.paper_retriever.invoke({"input": input_text})
+            return self.rag.invoke({"input": input_text})
 
 
         # Backward-compatible alias in case another file still imports the old function name.
@@ -105,7 +105,8 @@ class VectorTool():
 
 if __name__ == "__main__":
     v = VectorTool()
-    question = "Find papers on the category 'math' "
+    question = "Find  documents related to the German Immigration Act (AufenthG) and" \
+                " its provisions on residence permits for researchers."
     print("Question:", question)
     result = v.get_scientific_paper_answer(input_text=question)
     print("Response:", result)
