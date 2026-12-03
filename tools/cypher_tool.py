@@ -33,7 +33,7 @@ class CypherTool():
 
 if __name__ == "__main__":
     tool = CypherTool()
-    question = "Find all provisions that cite section 3 of the AufenthG."
+    question = "Find all provisions in chapter 5 of the AufenthG."
     print("Question:", question)
     result = tool.cypher_qa.invoke({"query": question})
     print("Response:", result)

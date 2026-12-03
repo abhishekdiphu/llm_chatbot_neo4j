@@ -37,6 +37,22 @@ CYPHER_GENERATION_TEMPLATE = """
                                 page_start, page_end, source_file, legal_embedding, legal_embedding_key,
                                 legal_embedding_model.
 
+                              example Cypher queries:
+                              query 1: Find all provisions that cite section 3 of the AufenthG.
+                              
+                              cypher query: 
+                              MATCH (:LegalDocument {{document_id: "aufenthg-english-2024-05-08"}})
+                                  -[:HAS_CHUNK]->(p:Provision)
+                                  -[:CITES_SECTION]->(cited:Section {{section_number: "3"}})
+                                  RETURN p.section_number AS citing_section,
+                                  p.subsection_number AS citing_subsection,
+                                  p.section_title AS citing_title,
+                                  p.provision_text AS provision_text,
+                                  p.page_start AS page_start,
+                                  p.page_end AS page_end,
+                                  cited.section_number AS cited_section
+                                  ORDER BY p.sequence_index
+
 
                               Schema:
                               {schema}
