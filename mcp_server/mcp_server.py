@@ -90,9 +90,16 @@ class MCPServer():
         def kg_sc_schema() -> str:
             graph = self.cypher_tool.graph
             graph.refresh_schema()
-            new_schema = str(graph.get_schema())
+            new_schema = graph.get_schema
 
-            return new_schema + """
+            print("Schema refreshed and retrieved successfully.")
+            print("Schema:", new_schema)
+
+            return new_schema 
+            
+            
+            """
+                
                    
                 German Residence Act (AufenthG) Knowledge Graph
                 Database: aufenthg
@@ -131,9 +138,9 @@ class MCPServer():
                 - Indexed property: Provision.legal_embedding
                 - Dimensions: 768
                 - Similarity: cosine
-                """
+                
         
-
+            """
 
     def register_tools(self):
     #-----------------------------      
