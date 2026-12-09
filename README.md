@@ -2,7 +2,7 @@
 
 An experimental research assistant for discovering and discussing scientific papers stored in a Neo4j knowledge graph. The application combines a Streamlit chat interface, a LangChain tool-calling agent, an MCP tool server, local language models, vector retrieval, generated Cypher, and Neo4j-backed conversation memory.
 
-![Project architecture](architecures/architecure.svg)
+![Project architecture](architecures/)
 
 ## Features
 
