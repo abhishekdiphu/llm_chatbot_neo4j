@@ -3,9 +3,10 @@ __pycache__/
 llm_train/data
 llm_train/outputs
 *.env
-.streamlit/
-*.toml
+#*.toml
 .vscode/
 dataset/archive.zip
 dataset/arxiv-metadata-oai-snapshot.json
 dataset/subset.json
+
+#.streamlit/
