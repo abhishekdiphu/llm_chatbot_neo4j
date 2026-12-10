@@ -39,20 +39,11 @@ You need Python, a running Neo4j instance with an `aufenthg` database, Apple Sil
 ```bash
 git clone https://github.com/abhishekdiphu/llm_chatbot_neo4j.git
 cd llm_chatbot_neo4j
+checkout deutsch_gesetz_V03
 ```
 
 Run the server and Streamlit from the repository root in the same environment. The root `requirements.txt` pins LangChain 0.3, while the active planner uses the LangChain 1.x `create_agent` API. For a fresh environment, this command installs the runtime packages directly, using the LangChain versions found in the development environment:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install \
-  'langchain==1.3.4' 'langchain-classic==1.0.0' \
-  'langchain-neo4j==0.9.0' 'langchain-openai==1.2.2' \
-  'mcp==1.27.2' 'neo4j-agent-memory==0.5.0' \
-  'streamlit==1.51.0' torch transformers accelerate peft sentence-transformers \
-  regex requests python-dotenv nbconvert
-```
 
 Use your existing `neo4j` Conda environment if it already has these dependencies. The separate `mcp_server/pyproject.toml` declares Python 3.12 or later and lists a subset of the packages needed to run the full app.
 
@@ -110,43 +101,29 @@ python -m dataset.deutschland_gezetz.create_embedding_aufenthg
 
 The graph importer reads the bundled [`englisch_aufenthg.txt`](dataset/deutschland_gezetz/englisch_aufenthg.txt) by default. It builds the legal hierarchy and citation links. The embedding script creates the vector index and populates it from the provision chunks. The NeuRIS tool fetches the German XML on demand and uses no local XML import.
 
-### 5. Start MCP and Streamlit
+
+
+### start the embddeing model in 1st terminal :
+
+```bash
+llama-server \
+  -m /path/to/embeddinggemma-300M-BF16.gguf \
+  --embedding --pooling mean \
+  -c 2048 -b 2048 -ub 2048 -np 1 --port 8081
+```
+
+### 5. Start MCP and Streamlit in 2nd terminal
 
 Run the MCP server in one terminal with your Python environment active:
 
 ```bash
-set -a
-source .env
-set +a
 python -m mcp_server.main
 ```
 
-From the repository root in another terminal, activate the same environment and run:
+From the repository root in another terminal, activate the same environment and run in 3rd terminal:
 
 ```bash
 export MCP_SERVER_URL=http://localhost:8000/mcp
 python -m streamlit run chatbot.py
 ```
 
-Open the URL printed by Streamlit, enter a username, and try one of these questions:
-
-- Which sections discuss residence permits for skilled workers?
-- Which provisions cite Section 3 of the AufenthG?
-- Fetch the German text of § 18a from NeuRIS.
-- Show the labels and relationships in the Neo4j schema.
-
-## Troubleshooting
-
-| Symptom | Check |
-|---|---|
-| MCP connection refused | Start `python -m mcp_server.main` from the repository root and check `MCP_SERVER_URL`. The default is `http://localhost:8000/mcp`. |
-| Neo4j initialization or authentication fails | Check the URI, credentials, and database in `.streamlit/secrets.toml` and the environment loaded by the MCP server. Check the script-specific settings for import errors. |
-| Vector index missing or incompatible | In Neo4j Browser, run `SHOW VECTOR INDEXES` against `aufenthg`. Check for `aufenthg_provision_embedding` on `Provision.legal_embedding`, with 768 dimensions and cosine similarity. |
-| `db.index.vector.queryNodes` deprecation warning | This warning comes from the current vector retrieval path. Check for a separate exception if the request fails. |
-| Model loading fails with an MPS error | Run `python -c 'import torch; print(torch.backends.mps.is_available())'` in the same environment as the app. The current model loader targets MPS. |
-
-The Docker files cover the Streamlit container. The local run above also requires a separate MCP server, Neo4j instance, and embedding endpoint.
-
-## License
-
-This repository currently has no license file.
