@@ -259,12 +259,6 @@ class MCPClient:
 
 
 
-    def arvix_paper_chat(self, query: str, max_results: int = 2) -> str:
-        return self.call_tool(
-            tool_name="arvix_paper_chat",
-            arguments={"query": query, "max_results": max_results},
-        )
-
     def neuris_lookup_chat(self, section_number: str) -> str:
         return self.call_tool(
             tool_name="neuris_lookup_chat",

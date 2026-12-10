@@ -17,7 +17,6 @@ from neo4j_agent_memory.integrations.langchain import llm_provider_from_langchai
 from neo4j_agent_memory.config.settings import ExtractorType
 from neo4j_agent_memory.config import Neo4jConfig
 
-from tools.arvix_tool import arvix_search
 from tools.neuris_tool import neuris_lookup
 
 import asyncio
@@ -290,17 +289,6 @@ class MCPServer():
                     return (f"Saved preference: " f"{preferences_to_save.category} - {preferences_to_save.preference}")
 
 
-        @self.mcp.tool()
-        async def arvix_paper_chat(query: str,  max_results: int = 5) -> str:
-
-            try:
-                result = await asyncio.to_thread( arvix_search, query, max_results)
-            except Exception as e:
-                print(f"Error occurred while searching arXiv: {e}")
-                result = "Error occurred while searching arXiv."
-
-            print("result length:", len(result))
-            return result
 
         @self.mcp.tool()
         async def neuris_lookup_chat(section_number: str) -> str:
