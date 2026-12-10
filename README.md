@@ -15,7 +15,7 @@ Streamlit passes the question and recent chat history to a local Qwen agent. The
 
 The local English translation includes amendments through **8 May 2024** (`aufenthg-english-2024-05-08`). NeuRIS fetches the German version marked `InForce` when an exact lookup is requested. Check the source and version when comparing results across tools. The Cypher prompt currently asks for at most two rows for ordinary search results, so those results may be a preview.
 
-[Immigration agent architecture diagram](architecures/immigration_agent_architecure.jpg)
+![Immigration agent architecture diagram](architecures/immigration_agent_architecure.jpg)
 
 ## Knowledge graph
 
