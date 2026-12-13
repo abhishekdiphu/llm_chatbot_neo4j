@@ -232,13 +232,14 @@ class MCPServer():
             """
             Structured search over the immigration law Neo4j graph using Cypher.
             """
-            response = self.cypher_tool.cypher_qa.invoke({"query": question})
-            print("response:", response["answer"])
+            response = self.cypher_tool.response(question)
+            print("response1:", response)
+            print("response2:", response["result"])
 
             if isinstance(response, dict):
-                return response.get("result") or response.get("answer") or str(response["answer"])
+                return str(response["result"]) 
 
-            return str(response["answer"])
+            return str(response["result"])
 
 
     

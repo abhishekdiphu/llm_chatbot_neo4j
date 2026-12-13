@@ -31,11 +31,13 @@ class CypherTool():
             return_direct=True,
             cypher_prompt= self.cypher_prompt)
 
-        
+        def response(self, query):
+            result = self.cypher_qa.invoke({"query": query})
+            return result
 
 if __name__ == "__main__":
     tool = CypherTool()
-    question = "Find all provisions in chapter 5 of the AufenthG."
+    question = "find details about chapter 2 secction 3 of the immigration law"
     print("Question:", question)
     result = tool.cypher_qa.invoke({"query": question})
     print("Response:", result)
