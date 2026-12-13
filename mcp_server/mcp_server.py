@@ -222,7 +222,7 @@ class MCPServer():
             print("response:", response)
 
             if isinstance(response, dict):
-                return response.get("answer") or response.get("result") or str(response["answer"] + response["context"])
+                return response.get("answer") or response.get("result") or str(response["answer"])
 
             return str(response)
 
@@ -236,7 +236,7 @@ class MCPServer():
             print("response:", response["answer"])
 
             if isinstance(response, dict):
-                return response.get("result") or response.get("answer") or str(response["answer"] + response["context"])
+                return response.get("result") or response.get("answer") or str(response["answer"])
 
             return str(response["answer"])
 
