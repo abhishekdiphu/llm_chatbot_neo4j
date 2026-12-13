@@ -4,6 +4,8 @@ from utils import write_message
 import os
 import asyncio
 import logging
+from tempfile import NamedTemporaryFile
+from custom_llms.test_openai_whisper_models import WhisperAudiotranscriber
 
 
 os.environ["LANGSMITH_TRACING"] = "false"
@@ -103,13 +105,58 @@ if __name__ == "__main__":
     for message in st.session_state.messages:
         write_message(message['role'], message['content'], save=False)
 
+    
     # Handle any user input
-    if prompt := st.chat_input("What is up?"):
-        # Display user message in chat message container
-        write_message('user', prompt)
+    message = st.chat_input("Type or record a question", accept_audio=True)
+
+    if message is not None:
+        prompt = message.text.strip()
+        if message.audio is not None:
+            try:
+                with st.spinner("Transcribing your question…"):
+                    if "whisper_transcriber" not in st.session_state:
+                        st.session_state.whisper_transcriber = (
+                            WhisperAudiotranscriber(model_name="tiny")
+                        )
+
+                    transcriber = st.session_state.whisper_transcriber
+
+                    with NamedTemporaryFile(suffix=".wav") as wav:
+                        wav.write(message.audio.getvalue())
+                        wav.flush()
+                        transcriber.load(wav.name)
+                        transcript = transcriber.transcribe().strip()
+
+                if transcript.startswith("Warning: Detected language"):
+                    st.warning(transcript)
+                    prompt = ""
+                elif not transcript:
+                    st.warning("No speech was recognized. Try recording again.")
+                    prompt = ""
+                else:
+                    prompt = f"{prompt}\n\n{transcript}".strip()
+
+            except (OSError, RuntimeError, ValueError):
+                logging.exception("Voice transcription failed")
+                st.error("Could not transcribe the recording.")
+                prompt = ""
+
+        if prompt:
+            
+            write_message("user", prompt)
+
+            chatbot.handle_submit(prompt)
+
+
+    #if prompt := st.chat_input("What is up?"):
+        
+    #    # Display user message in chat message container
+    #    write_message('user', prompt)
 
         # Generate a response
-        chatbot.handle_submit(prompt)
+    #    chatbot.handle_submit(prompt)
+
+
 
     with st.sidebar:
     

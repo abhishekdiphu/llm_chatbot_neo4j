@@ -31,6 +31,8 @@ class CypherTool():
             return_direct=True,
             cypher_prompt= self.cypher_prompt)
 
+        
+
 if __name__ == "__main__":
     tool = CypherTool()
     question = "Find all provisions in chapter 5 of the AufenthG."

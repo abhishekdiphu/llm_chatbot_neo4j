@@ -95,7 +95,9 @@ class VectorTool():
             Example questions:
             - "What papers are relevant to quantum computing and machine learning?"
             """
-            return self.rag.invoke({"input": input_text})
+            output = self.rag.invoke({"input": input_text})
+            return output
+            
 
 
         # Backward-compatible alias in case another file still imports the old function name.
@@ -104,9 +106,9 @@ class VectorTool():
 
 
 if __name__ == "__main__":
+    print("Testing VectorTool...")
     v = VectorTool()
-    question = "Find  documents related to the German Immigration Act (AufenthG) and" \
-                " its provisions on residence permits for researchers."
+    question = "use api to find regulation related to eu blue card"
     print("Question:", question)
     result = v.get_scientific_paper_answer(input_text=question)
     print("Response:", result)

@@ -219,9 +219,10 @@ class MCPServer():
             Use this for topic-based search, recommendations, and similarity search.
             """
             response = self.vector_tool.get_scientific_paper_answer(question)
+            print("response:", response)
 
             if isinstance(response, dict):
-                return response.get("answer") or response.get("result") or str(response)
+                return response.get("answer") or response.get("result") or str(response["answer"] + response["context"])
 
             return str(response)
 
@@ -232,12 +233,12 @@ class MCPServer():
             Structured search over the immigration law Neo4j graph using Cypher.
             """
             response = self.cypher_tool.cypher_qa.invoke({"query": question})
-            print("response:", response)
+            print("response:", response["answer"])
 
             if isinstance(response, dict):
-                return response.get("result") or response.get("answer") or str(response)
+                return response.get("result") or response.get("answer") or str(response["answer"] + response["context"])
 
-            return str(response)
+            return str(response["answer"])
 
 
     
