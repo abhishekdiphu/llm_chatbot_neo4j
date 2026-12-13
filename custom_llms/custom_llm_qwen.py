@@ -194,13 +194,14 @@ class CustomCypherModel:
 
         
         with torch.no_grad():
+            print("generation started for cypher model")
             outputs = self.model.generate(**inputs,
                                         max_new_tokens=generation_limit,
                                         do_sample=False,
                                         #use_cache=True,
                                         #cache_implementation="hybrid"
                                         )
-            
+            print("generation ended for cypher model")
         
         decoded_output = self.tokenizer.decode(outputs[0][input_length:],
                                                skip_special_tokens=True,
