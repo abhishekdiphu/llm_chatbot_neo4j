@@ -71,7 +71,7 @@ if __name__ == "__main__":
 
 
     if "username" not in st.session_state:
-        st.title(" Database Chatbot")
+        st.title(" Deutsch Immigration Chatbot")
 
         with st.form("username_form"):
             username = st.text_input("Username", placeholder="Enter your username", max_chars=80,)

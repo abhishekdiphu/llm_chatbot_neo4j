@@ -31,7 +31,7 @@ class CypherTool():
             return_direct=True,
             cypher_prompt= self.cypher_prompt)
 
-        def response(self, query):
+    def response(self, query):
             result = self.cypher_qa.invoke({"query": query})
             return result
 
