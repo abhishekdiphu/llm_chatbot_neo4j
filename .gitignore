@@ -1,4 +1,4 @@
-__pycache__/
+*__pycache__/
 *.pyc 
 llm_train/data
 llm_train/outputs
@@ -10,3 +10,7 @@ dataset/arxiv-metadata-oai-snapshot.json
 dataset/subset.json
 
 #.streamlit/
+*.xml
+*.DS_Store
+*.pyc
+.DS_Store
