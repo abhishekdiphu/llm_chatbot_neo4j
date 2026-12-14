@@ -231,9 +231,9 @@ class MCPServer():
             response = self.vector_tool.get_scientific_paper_answer(question)
 
             if isinstance(response, dict):
-                return response.get("answer") or response.get("result") or str(response)
+                return response.get("answer") or response.get("result") or str(response["answer"])
 
-            return str(response)
+            return str(response["answer"])
 
 
         @self.mcp.tool()
@@ -246,9 +246,9 @@ class MCPServer():
             print("response:", response)
 
             if isinstance(response, dict):
-                return response.get("result") or response.get("answer") or str(response)
+                return response.get("result")  or str(response["result"])
 
-            return str(response)
+            return str(response["result"])
 
 
         
