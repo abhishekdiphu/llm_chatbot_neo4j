@@ -37,7 +37,7 @@ class CypherTool():
 
 if __name__ == "__main__":
     tool = CypherTool()
-    question = "find details about chapter 2 secction 3 of the immigration law"
+    question = "find details about chapter number 2 "
     print("Question:", question)
     result = tool.cypher_qa.invoke({"query": question})
     print("Response:", result)
